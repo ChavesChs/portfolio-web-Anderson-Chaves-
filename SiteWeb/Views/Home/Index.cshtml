@@ -1,0 +1,456 @@
+@{
+    ViewData["Title"] = "Anderson Chaves da Silva - Desenvolvedor de Software";
+}
+
+@*
+    Padrões desta página (estilos em site.css):
+    - Seção: .content-section > .container > header.section-header + conteúdo.
+    - Painel: .section-panel envolve o conteúdo (--text para texto corrido).
+    - Linha do tempo: .timeline > article.timeline-item (Formação, Habilidades e Projetos).
+      Para adicionar um item, duplique um article.
+    - .hidden-element: animação de entrada ao rolar (scroll-reveal.js).
+    - Cada link do menu precisa ter o mesmo href do id de uma seção (scroll-spy.js).
+*@
+
+@* Hero *@
+<section id="inicio" class="hero-fullscreen">
+    <video class="hero-video" autoplay loop muted playsinline>
+        <source src="/videos/wallpaper.mp4" type="video/mp4" />
+    </video>
+    <div class="hero-fullscreen__content">
+        <h1 class="display-4 hero-title">Anderson Chaves da Silva</h1>
+        <p class="fs-4 hero-subtitle">Desenvolvedor de Software (Foco em Back-end / Python e .NET)</p>
+        <a href="#sobre" class="btn btn-accent btn-lg px-4 mt-3">Conheça meu trabalho</a>
+    </div>
+</section>
+
+<script>
+    // Pausa o vídeo se o sistema do usuário pede menos movimento.
+    (function () {
+        var video = document.querySelector('.hero-video');
+        if (!video) return;
+        var query = window.matchMedia('(prefers-reduced-motion: reduce)');
+        function aplicar(e) {
+            if (e.matches) {
+                video.pause();
+            } else {
+                video.play().catch(function () { });
+            }
+        }
+        aplicar(query);
+        query.addEventListener('change', aplicar);
+    })();
+</script>
+
+@* Menu de seções (fixo no topo ao rolar) *@
+<nav class="main-nav-links" aria-label="Navegação das seções">
+    <a href="#sobre">Sobre</a>
+    <a href="#formacao">Formação</a>
+    <a href="#habilidades">Habilidades</a>
+    <a href="#experiencia">Experiência</a>
+    <a href="#projetos">Projetos</a>
+    <a href="#objetivo">Objetivo</a>
+    <a href="#contato">Contato</a>
+</nav>
+
+<div class="dev-portfolio-page">
+
+    @* Seção: Sobre Mim *@
+    <section id="sobre" class="content-section">
+        <div class="container">
+            <header class="section-header hidden-element">
+                <span class="section-eyebrow">Apresentação</span>
+                <h2 class="section-title">Sobre <span class="section-title__accent">Mim</span></h2>
+            </header>
+            <div class="section-panel section-panel--text hidden-element">
+                <p>
+                    Sou Anderson, tenho 20 anos, moro em Itanhaém/SP e curso o 3º semestre de
+                    Análise e Desenvolvimento de Sistemas na UNIP. Minha trajetória na tecnologia
+                    começou com a formação em Suporte Técnico em Informática e Eletrônica, que
+                    despertou meu interesse por computadores, sistemas e programação.
+                </p>
+                <p>
+                    Atualmente, concentro meus estudos em Python, com foco no desenvolvimento
+                    Back-end. Busco aprimorar meus conhecimentos em lógica de programação,
+                    estruturas de dados e bancos de dados por meio de exercícios e projetos
+                    práticos.
+                </p>
+                <p>
+                    Meu objetivo é conquistar minhas primeiras oportunidades como desenvolvedor,
+                    participar de projetos reais e, futuramente, atuar também como freelancer,
+                    criando soluções que atendam às necessidades de pessoas e empresas.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    @* Seção: Formação Acadêmica *@
+    <section id="formacao" class="content-section">
+        <div class="container">
+            <header class="section-header hidden-element">
+                <span class="section-eyebrow">Estudos</span>
+                <h2 class="section-title">Formação <span class="section-title__accent">Acadêmica</span></h2>
+            </header>
+            <div class="row row-cols-1 row-cols-lg-3 g-3">
+
+                <div class="col">
+                    <div class="credential-card hidden-element">
+                        <span class="credential-card__icon">🎓</span>
+                        <div class="credential-card__body">
+                            <h3 class="credential-card__title">Análise e Desenvolvimento de Sistemas — UNIP</h3>
+                            <p class="credential-card__meta">
+                                <span class="badge-tech badge-tech--pending">Ensino Superior</span>
+                                <span class="badge-tech badge-tech--pending">3º semestre</span>
+                                <span class="badge-tech">Cursando</span>
+                            </p>
+                            <p class="credential-card__desc">
+                                Formação voltada ao desenvolvimento de software, análise de sistemas, lógica de
+                                programação e bancos de dados. Atualmente, direciono meus estudos para Python e
+                                desenvolvimento Back-end.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="credential-card hidden-element">
+                        <span class="credential-card__icon">🔌</span>
+                        <div class="credential-card__body">
+                            <h3 class="credential-card__title">Técnico em Eletrônica — ETEC São Mateus</h3>
+                            <p class="credential-card__meta">
+                                <span class="badge-tech badge-tech--pending">Curso técnico</span>
+                                <span class="badge-tech badge-tech--pending">Concluído em 2023</span>
+                            </p>
+                            <p class="credential-card__desc">
+                                Formação com conhecimentos em eletricidade, componentes eletrônicos e
+                                funcionamento de sistemas e equipamentos eletrônicos.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="credential-card hidden-element">
+                        <span class="credential-card__icon">🖥️</span>
+                        <div class="credential-card__body">
+                            <h3 class="credential-card__title">Suporte Técnico em Informática — CPA Pe. Bello</h3>
+                            <p class="credential-card__meta">
+                                <span class="badge-tech badge-tech--pending">Curso profissionalizante</span>
+                                <span class="badge-tech badge-tech--pending">2021–2022</span>
+                                <span class="badge-tech badge-tech--pending">Concluído</span>
+                            </p>
+                            <p class="credential-card__desc">
+                                Formação em montagem e manutenção de computadores, hardware, sistemas
+                                operacionais, redes, lógica de programação e introdução à programação com Arduino.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    @* Seção: Habilidades Técnicas *@
+    <section id="habilidades" class="content-section">
+        <div class="container">
+            <header class="section-header hidden-element">
+                <span class="section-eyebrow">Competências</span>
+                <h2 class="section-title">Habilidades <span class="section-title__accent">Técnicas</span></h2>
+            </header>
+            <div class="section-panel hidden-element">
+                <div class="timeline">
+
+                    <article class="timeline-item timeline-item--featured hidden-element">
+                        <span class="timeline-item__label">Linguagem</span>
+                        <h3 class="timeline-item__title">Python</h3>
+                        <p class="timeline-item__desc">
+                            Foco principal de estudo, com aplicação dos fundamentos da linguagem na
+                            resolução de problemas e no desenvolvimento de programas.
+                        </p>
+                        <ul class="tag-list">
+                            <li class="tag-pill">Python</li>
+                            <li class="tag-pill">Back-end</li>
+                            <li class="tag-pill">Resolução de problemas</li>
+                        </ul>
+                    </article>
+
+                    <article class="timeline-item hidden-element">
+                        <span class="timeline-item__label">Base de programação</span>
+                        <h3 class="timeline-item__title">Lógica de Programação e Algoritmos</h3>
+                        <p class="timeline-item__desc">
+                            Variáveis, condicionais, laços de repetição, funções e resolução
+                            estruturada de problemas.
+                        </p>
+                        <ul class="tag-list">
+                            <li class="tag-pill">Variáveis</li>
+                            <li class="tag-pill">Condicionais</li>
+                            <li class="tag-pill">Laços de repetição</li>
+                            <li class="tag-pill">Funções</li>
+                        </ul>
+                    </article>
+
+                    <article class="timeline-item hidden-element">
+                        <span class="timeline-item__label">Base de programação</span>
+                        <h3 class="timeline-item__title">Estruturas de Dados</h3>
+                        <p class="timeline-item__desc">
+                            Estudo de listas, dicionários, vetores, matrizes e organização de
+                            informações.
+                        </p>
+                        <ul class="tag-list">
+                            <li class="tag-pill">Listas</li>
+                            <li class="tag-pill">Dicionários</li>
+                            <li class="tag-pill">Vetores</li>
+                            <li class="tag-pill">Matrizes</li>
+                        </ul>
+                    </article>
+
+                    <article class="timeline-item hidden-element">
+                        <span class="timeline-item__label">Dados</span>
+                        <h3 class="timeline-item__title">Banco de Dados e SQL</h3>
+                        <p class="timeline-item__desc">
+                            Fundamentos de bancos relacionais, modelagem de dados e consultas SQL.
+                        </p>
+                        <ul class="tag-list">
+                            <li class="tag-pill">Bancos relacionais</li>
+                            <li class="tag-pill">Modelagem de dados</li>
+                            <li class="tag-pill">SQL</li>
+                        </ul>
+                    </article>
+
+                    <article class="timeline-item hidden-element">
+                        <span class="timeline-item__label">Ferramentas</span>
+                        <h3 class="timeline-item__title">Git e GitHub</h3>
+                        <p class="timeline-item__desc">
+                            Conhecimentos introdutórios em controle de versão e organização de
+                            repositórios.
+                        </p>
+                        <ul class="tag-list">
+                            <li class="tag-pill">Git</li>
+                            <li class="tag-pill">GitHub</li>
+                            <li class="tag-pill">Controle de versão</li>
+                        </ul>
+                    </article>
+
+                    <article class="timeline-item hidden-element">
+                        <span class="timeline-item__label">Plataforma</span>
+                        <h3 class="timeline-item__title">C# e .NET</h3>
+                        <p class="timeline-item__desc">
+                            Conhecimentos introdutórios adquiridos em contexto acadêmico.
+                        </p>
+                        <ul class="tag-list">
+                            <li class="tag-pill">C#</li>
+                            <li class="tag-pill">.NET</li>
+                        </ul>
+                    </article>
+
+                    <article class="timeline-item hidden-element">
+                        <span class="timeline-item__label">Infraestrutura</span>
+                        <h3 class="timeline-item__title">Hardware e Sistemas Operacionais</h3>
+                        <p class="timeline-item__desc">
+                            Conhecimentos em montagem e manutenção de computadores, Windows, Linux e
+                            configuração de softwares.
+                        </p>
+                        <ul class="tag-list">
+                            <li class="tag-pill">Montagem</li>
+                            <li class="tag-pill">Manutenção</li>
+                            <li class="tag-pill">Windows</li>
+                            <li class="tag-pill">Linux</li>
+                        </ul>
+                    </article>
+
+                    <article class="timeline-item hidden-element">
+                        <span class="timeline-item__label">Eletrônica</span>
+                        <h3 class="timeline-item__title">Redes, Eletrônica e Arduino</h3>
+                        <p class="timeline-item__desc">
+                            Fundamentos de redes de computadores, eletricidade, componentes
+                            eletrônicos e programação introdutória para Arduino.
+                        </p>
+                        <ul class="tag-list">
+                            <li class="tag-pill">Redes</li>
+                            <li class="tag-pill">Eletricidade</li>
+                            <li class="tag-pill">Componentes eletrônicos</li>
+                            <li class="tag-pill">Arduino</li>
+                        </ul>
+                    </article>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    @* Seção: Experiência Profissional *@
+    <section id="experiencia" class="content-section">
+        <div class="container">
+            <header class="section-header hidden-element">
+                <span class="section-eyebrow">Vivência</span>
+                <h2 class="section-title">Experiência <span class="section-title__accent">Profissional</span></h2>
+            </header>
+            <div class="section-panel section-panel--text hidden-element">
+                <p>
+                    Minha trajetória profissional inclui experiências em operações, atividades
+                    administrativas, atendimento ao cliente e organização de processos. Essas
+                    vivências contribuíram para desenvolver minha responsabilidade, comunicação e
+                    capacidade de organização. Atualmente, direciono meus esforços para a área de
+                    tecnologia, buscando aplicar essas experiências em minha evolução como
+                    desenvolvedor de software.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    @* Seção: Projetos e Estudos *@
+    <section id="projetos" class="content-section">
+        <div class="container">
+            <header class="section-header hidden-element">
+                <span class="section-eyebrow">Portfólio</span>
+                <h2 class="section-title">Projetos e <span class="section-title__accent">Estudos</span></h2>
+            </header>
+
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4 align-items-stretch">
+
+                <!-- Projeto 1: este site -->
+                <div class="col">
+                    <div class="h-100 p-4 project-card d-flex flex-column justify-content-between hidden-element">
+                        <div>
+                            <div class="card-icon mb-2">🌐</div>
+                            <h3 class="fw-bold">Meu Portfólio</h3>
+                            <p>
+                                Este site apresenta minha trajetória acadêmica, meus conhecimentos e minha evolução
+                                na área de tecnologia. Seu desenvolvimento também representa uma oportunidade de
+                                praticar e aprimorar minhas habilidades na construção de aplicações web.
+                            </p>
+                            <div class="mb-3 d-flex flex-wrap gap-2">
+                                <span class="badge-tech">ASP.NET Core</span>
+                                <span class="badge-tech">Bootstrap</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Projeto 2: Python -->
+                <div class="col">
+                    <div class="h-100 p-4 project-card d-flex flex-column justify-content-between hidden-element">
+                        <div>
+                            <div class="card-icon mb-2">🐍</div>
+                            <h3 class="fw-bold">Desafios de Programação em Python</h3>
+                            <p>
+                                Reúne exercícios e pequenos programas desenvolvidos para praticar lógica de
+                                programação, algoritmos, funções e estruturas de dados, consolidando minha base
+                                na linguagem.
+                            </p>
+                            <div class="mb-3 d-flex flex-wrap gap-2">
+                                <span class="badge-tech">Python</span>
+                                <span class="badge-tech">Algoritmos</span>
+                                <span class="badge-tech">Estruturas de Dados</span>
+                            </div>
+                        </div>
+                        <div>
+                            <!--link do repositório específico -->
+                            <a href="https://github.com/ChavesChs" target="_blank" rel="noopener noreferrer" class="btn btn-outline-accent btn-sm w-100">
+                                <i class="bi bi-github"></i> Ver no GitHub
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Projeto 3: Banco de dados -->
+                <div class="col">
+                    <div class="h-100 p-4 project-card d-flex flex-column justify-content-between hidden-element">
+                        <div>
+                            <div class="card-icon mb-2">🗄️</div>
+                            <h3 class="fw-bold">Estudos de Banco de Dados e SQL</h3>
+                            <p>
+                                Espaço dedicado à prática de modelagem de dados, consultas SQL e conceitos de
+                                bancos de dados relacionais estudados durante minha formação.
+                            </p>
+                            <div class="mb-3 d-flex flex-wrap gap-2">
+                                <span class="badge-tech">SQL</span>
+                                <span class="badge-tech">Modelagem de Dados</span>
+                            </div>
+                        </div>
+                        <div>
+                            <!--GITHUB -->
+                            <a href="https://github.com/ChavesChs" target="_blank" rel="noopener noreferrer" class="btn btn-outline-accent btn-sm w-100">
+                                <i class="bi bi-github"></i> Ver no GitHub
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Projeto 4: próximo passo (tracejado = ainda não existe) -->
+                <div class="col">
+                    <div class="h-100 p-4 project-card project-card--placeholder d-flex flex-column justify-content-between hidden-element">
+                        <div>
+                            <div class="card-icon mb-2">⚙️</div>
+                            <h3 class="fw-bold">Projetos Back-end com Python</h3>
+                            <p>
+                                Meu próximo passo é desenvolver aplicações, APIs e automações com Python,
+                                integrando diferentes conhecimentos e criando soluções para problemas reais.
+                                Esses projetos também servirão como base para futuras oportunidades de
+                                trabalho freelance.
+                            </p>
+                            <div class="mb-3 d-flex flex-wrap gap-2">
+                                <span class="badge-tech badge-tech--pending">Python</span>
+                                <span class="badge-tech badge-tech--pending">APIs</span>
+                                <span class="badge-tech badge-tech--pending">Automações</span>
+                            </div>
+                        </div>
+                        <div>
+                            <span class="btn btn-outline-accent btn-sm w-100 disabled" aria-disabled="true">Em breve</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    @* Seção: Objetivo Profissional *@
+    <section id="objetivo" class="content-section">
+        <div class="container">
+            <header class="section-header hidden-element">
+                <span class="section-eyebrow">Metas</span>
+                <h2 class="section-title">Objetivo <span class="section-title__accent">Profissional</span></h2>
+            </header>
+            <div class="section-panel section-panel--text hidden-element">
+                <p>
+                    Busco minha primeira oportunidade profissional na área de desenvolvimento de
+                    software, com foco em Back-end e Python. Quero aplicar meus conhecimentos em
+                    projetos práticos, aprender com profissionais experientes e evoluir
+                    continuamente como desenvolvedor. Também pretendo construir um portfólio
+                    consistente para, futuramente, atender clientes como freelancer, desenvolvendo
+                    aplicações e automações que resolvam necessidades reais.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    @* Seção: Contato *@
+    <section id="contato" class="content-section content-section--last">
+        <div class="container">
+            <header class="section-header hidden-element">
+                <span class="section-eyebrow">Conexões</span>
+                <h2 class="section-title"><span class="section-title__accent">Contato</span></h2>
+            </header>
+            <p class="section-lead hidden-element">Vamos conversar? Me encontre em:</p>
+            <div class="contact-links hidden-element">
+                <a href="https://github.com/ChavesChs" target="_blank" rel="noopener noreferrer" class="contact-links__item">
+                    <i class="bi bi-github"></i>
+                    <span>GitHub</span>
+                </a>
+                <a href="https://www.linkedin.com/in/andersonchs" target="_blank" rel="noopener noreferrer" class="contact-links__item">
+                    <i class="bi bi-linkedin"></i>
+                    <span>LinkedIn</span>
+                </a>
+                <a href="https://wa.me/5511952454581" target="_blank" rel="noopener noreferrer" class="contact-links__item">
+                    <i class="bi bi-whatsapp"></i>
+                    <span>WhatsApp</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+</div>

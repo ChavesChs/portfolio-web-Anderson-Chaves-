@@ -1,0 +1,545 @@
+﻿/* ==========================================================================
+   Portfolio Theme — Dark Mode com destaques em vermelho
+   Fontes: Inter (texto geral) + Fira Code (badges técnicas)
+   ========================================================================== */
+
+:root {
+    /* Superfícies */
+    --bg-primary: #0a0a0c;
+    --bg-surface: #18181c;
+    --bg-surface-hover: #1e1e24;
+    --bg-hero-glow: radial-gradient(circle at 25% 20%, rgba(220, 38, 38, 0.18), transparent 60%);
+    /* Bordas */
+    --border-subtle: rgba(255, 255, 255, 0.08);
+    --border-hover: rgba(220, 38, 38, 0.45);
+    /* Acentos (vermelho) */
+    --accent: #dc2626;
+    --accent-bright: #ff4d5e;
+    --accent-dark: #7f1d1d;
+    --accent-soft-bg: rgba(220, 38, 38, 0.12);
+    /* Texto */
+    --text-primary: #f4f4f5;
+    --text-secondary: #a1a1aa;
+    --text-muted: #71717a;
+    /* Tipografia */
+    --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'Fira Code', 'Courier New', monospace;
+    /* Transição padrão exigida para elementos clicáveis */
+    --transition-base: all 0.3s ease;
+}
+
+
+
+html,
+body {
+    min-height: 100vh;
+}
+
+html {
+    overflow-x: hidden;
+    background-color: var(--bg-primary);
+}
+
+body {
+  
+    background-color: transparent !important;
+    color: var(--text-primary) !important;
+    font-family: var(--font-body);
+    margin-bottom: 0 !important; 
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--text-primary) !important;
+}
+
+.container,
+.container-fluid,
+main {
+    background-color: transparent !important;
+}
+
+
+header,
+main,
+footer {
+    position: relative;
+    z-index: 1;
+}
+
+/* ---------- Navbar ---------- */
+.navbar {
+    background-color: var(--bg-surface) !important;
+    border-bottom: 1px solid var(--border-subtle) !important;
+    box-shadow: none !important;
+}
+
+    .navbar-brand,
+    .navbar .nav-link {
+        color: var(--text-primary) !important;
+    }
+
+        .navbar .nav-link:hover,
+        .navbar .nav-link:focus,
+        .navbar .nav-link.active,
+        .navbar-brand:hover,
+        .navbar-brand:focus {
+            color: var(--accent-bright) !important;
+        }
+
+.navbar-toggler {
+    border-color: var(--border-subtle) !important;
+}
+
+    .navbar-toggler:focus {
+        box-shadow: 0 0 0 0.2rem rgba(220, 38, 38, 0.35) !important;
+    }
+
+/* ---------- Footer ---------- */
+footer,
+.site-footer {
+    background-color: var(--bg-surface) !important;
+    color: var(--text-secondary) !important;
+    border-top: 1px solid var(--border-subtle) !important;
+    padding: 1.25rem 0;
+    font-size: 0.9rem;
+}
+
+    footer a,
+    .site-footer a {
+        color: var(--text-secondary) !important;
+        text-decoration: none;
+    }
+
+        footer a:hover,
+        footer a:focus,
+        .site-footer a:hover,
+        .site-footer a:focus {
+            color: var(--accent-bright) !important;
+            text-decoration: underline;
+        }
+
+/* ==========================================================================
+   Estilos específicos da página de portfólio (hero, cards, badges, botões)
+   ========================================================================== */
+
+.dev-portfolio-page {
+    padding: 2rem 0.5rem 4rem;
+}
+
+    .dev-portfolio-page a {
+        text-decoration: none;
+    }
+
+ 
+    .dev-portfolio-page a,
+    .dev-portfolio-page button,
+    .dev-portfolio-page .btn,
+    .dev-portfolio-page .project-card {
+        transition: var(--transition-base);
+    }
+
+/* ---------- Hero ---------- */
+.hero-section {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 1rem;
+    padding: 4rem 1.5rem;
+}
+
+    .hero-section::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: var(--bg-hero-glow);
+        pointer-events: none;
+    }
+
+    .hero-section .hero-content {
+        position: relative;
+        z-index: 1;
+    }
+
+.hero-title {
+    font-weight: 700;
+}
+
+.hero-subtitle {
+    color: var(--text-secondary);
+    max-width: 620px;
+}
+
+/* ---------- Botões ---------- */
+.btn-accent {
+    background-color: var(--accent);
+    border: 1px solid var(--accent);
+    color: #fff;
+    font-weight: 600;
+    padding: 0.65rem 1.75rem;
+    border-radius: 0.5rem;
+}
+
+    .btn-accent:hover,
+    .btn-accent:focus {
+        background-color: var(--accent-bright);
+        border-color: var(--accent-bright);
+        color: #fff;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px -6px rgba(220, 38, 38, 0.55);
+    }
+
+.btn-outline-accent {
+    background-color: transparent;
+    border: 1px solid var(--accent);
+    color: var(--accent-bright);
+    font-weight: 500;
+}
+
+    .btn-outline-accent:hover,
+    .btn-outline-accent:focus {
+        background-color: var(--accent);
+        border-color: var(--accent);
+        color: #fff;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px -8px rgba(220, 38, 38, 0.5);
+    }
+
+/* ---------- Título de seção ---------- */
+.section-heading {
+    border-bottom: 1px solid var(--border-subtle) !important;
+}
+
+/* ---------- Cards de projeto ---------- */
+.project-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 1rem;
+}
+
+    .project-card:hover {
+        transform: translateY(-8px);
+        border-color: var(--border-hover);
+        box-shadow: 0 20px 45px -20px rgba(220, 38, 38, 0.45);
+        background-color: var(--bg-surface-hover);
+    }
+
+    .project-card .card-icon {
+        font-size: 2rem;
+    }
+
+    .project-card h3 {
+        font-size: 1.15rem;
+    }
+
+    .project-card p {
+        color: var(--text-secondary);
+        font-size: 0.92rem;
+    }
+
+/* Card 4 — reservado (placeholder) para Cloud & DevOps */
+.project-card--placeholder {
+    border-style: dashed;
+    border-color: rgba(255, 255, 255, 0.18);
+}
+
+    .project-card--placeholder:hover {
+        border-style: dashed;
+    }
+
+/* ---------- Badges técnicas (Fira Code) ---------- */
+.badge-tech {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    color: var(--accent-bright);
+    background-color: var(--accent-soft-bg);
+    border: 1px solid rgba(220, 38, 38, 0.3);
+    border-radius: 0.375rem;
+    padding: 0.3em 0.6em;
+    display: inline-block;
+}
+
+.badge-tech--pending {
+    color: var(--text-muted);
+    background-color: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.12);
+}
+
+/* ---------- Responsividade ---------- */
+@media (max-width: 767.98px) {
+    .hero-section {
+        padding: 2.5rem 1rem;
+    }
+}
+
+/* ---------- Acessibilidade: respeita prefers-reduced-motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+    .dev-portfolio-page * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* ==========================================================================
+   Scroll suave para os links âncora do menu, com espaço reservado no
+   topo (scroll-padding-top) pra seção não ficar escondida atrás do
+   nav sticky quando o navegador pula direto pra ela.
+   ========================================================================== */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 76px;
+}
+
+
+/* ---------- Menu de seções (entre o vídeo e o Sobre Mim) ---------- */
+.main-nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 1.25rem 2.25rem;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--border-subtle);
+    background-color: var(--bg-primary);
+}
+
+    .main-nav-links a {
+        font-family: font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        font-size: 1.0rem;
+        line-height: 1;
+        color: var(--text-primary);
+        text-decoration: none;
+        letter-spacing: 0.02em;
+        padding: 0.5rem 0.75rem;
+        border-radius: 25px;
+        background-color: transparent;
+        transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+.main-nav-links a:visited {
+    color: var(--text-primary);
+}
+
+.main-nav-links a:hover,
+.main-nav-links a:focus-visible {
+    color: var(--accent-bright);
+}
+
+/* Link da seção que está na tela no momento (controlado pelo
+   scroll-spy.js via IntersectionObserver) */
+.main-nav-links a.active {
+    background-color: var(--accent);
+    color: #ffffff;
+}
+
+/* Sem isso, passar o mouse em cima do link ativo trocaria o texto
+   branco pelo vermelho-claro do :hover — ilegível em cima do próprio
+   fundo vermelho. Precisa de 3 classes na especificidade pra vencer
+   o :hover de forma confiável, não só a ordem no arquivo. */
+.main-nav-links a.active:hover,
+.main-nav-links a.active:focus-visible {
+    color: #ffffff;
+}
+
+/* ==========================================================================
+   Hero em tela cheia (100vh) com imagem de fundo + overlay orgânico
+   ========================================================================== */
+.hero-fullscreen {
+    position: relative;
+    isolation: isolate; /* cria um novo contexto de empilhamento só pra
+                            esta seção — o z-index do vídeo/overlay nunca
+                            depende do resto da página (foi exatamente
+                            isso que nos deu dor de cabeça quando o vídeo
+                            era global, cobrindo a viewport inteira) */
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem 1.5rem;
+    overflow: hidden;
+
+    /* Fica visível como fallback enquanto o vídeo carrega, ou se ele
+       falhar/for pausado por prefers-reduced-motion. SUBSTITUA a URL
+       abaixo pela sua imagem, se quiser um fallback próprio — CSS puro
+       não entende o atalho "~/" do Razor, é sempre caminho a partir
+       da raiz do site. */
+    background-image: url('/images/COLOQUE-SEU-WALLPAPER-AQUI.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+}
+
+.hero-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Sem overlay: o vídeo aparece 100% original. Para o texto continuar
+   legível sobre qualquer trecho do vídeo, usamos sombra no próprio texto. */
+.hero-fullscreen .hero-title {
+    animation: name-glow 4s ease-in-out infinite;
+}
+
+/* Brilho vermelho bem sutil que some e volta em volta do nome.
+   A camada escura (0 2px 12px) mantém a legibilidade; as duas
+   camadas vermelhas pulsam. Mantenha sempre 3 sombras em cada
+   keyframe pra a animação interpolar suave. */
+@keyframes name-glow {
+    0%, 100% {
+        text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55),
+                     0 0 10px rgba(220, 38, 38, 0.08),
+                     0 0 28px rgba(220, 38, 38, 0.05);
+    }
+    50% {
+        text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55),
+                     0 0 14px rgba(255, 77, 94, 0.38),
+                     0 0 40px rgba(220, 38, 38, 0.25);
+    }
+}
+
+.hero-fullscreen .hero-subtitle {
+    color: var(--text-primary);
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-fullscreen .hero-title {
+        animation: none;
+    }
+}
+
+.hero-fullscreen__content {
+    position: relative;
+    z-index: 2;
+    max-width: 720px;
+}
+
+
+
+/* ==========================================================================
+   Seções de conteúdo (Sobre, Formação, Habilidades, Projetos, Contato)
+   ========================================================================== */
+.content-section {
+    padding: 4.5rem 0;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.content-section--last {
+    border-bottom: none;
+}
+
+.section-text {
+    color: var(--text-secondary);
+    max-width: 720px;
+    font-size: 1.05rem;
+    line-height: 1.7;
+}
+
+/* ---------- Cards de Formação/Cursos ---------- */
+.credential-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 0.75rem;
+    padding: 1.1rem 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    color: var(--text-primary);
+    height: 100%;
+}
+
+.credential-card__icon {
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+
+/* ---------- Tags de habilidades ---------- */
+.skills-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+.skills-tags .badge-tech {
+    font-size: 0.85rem;
+    padding: 0.5em 0.9em;
+}
+
+/* ---------- Links de contato ---------- */
+.contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.contact-links__item {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 999px;
+    padding: 0.75rem 1.5rem;
+    color: var(--text-primary);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.contact-links__item i {
+    font-size: 1.3rem;
+    color: var(--accent-bright);
+}
+
+/* O navegador aplica uma cor própria (geralmente azul/roxo) em link já
+   visitado, com especificidade maior que a nossa cor base — por isso
+   um link clicado (ex: GitHub) ficava azul enquanto os outros não.
+   Esta regra garante o branco também no estado "visitado". */
+.contact-links__item:visited {
+    color: var(--text-primary);
+}
+
+.contact-links__item:hover,
+.contact-links__item:focus-visible {
+    color: var(--accent-bright);
+    transform: translateY(-4px);
+    border-color: var(--border-hover);
+    box-shadow: 0 12px 30px -12px rgba(220, 38, 38, 0.45);
+    background-color: var(--bg-surface-hover);
+}
+
+/* ==========================================================================
+   Scroll Reveal (fade-in + slide-up ao rolar a página)
+   Controlado via JS (wwwroot/js/scroll-reveal.js) com IntersectionObserver.
+   ========================================================================== */
+.hidden-element {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s ease;
+}
+
+.show-element {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hidden-element {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    .hero-video {
+        display: none;
+    }
+}

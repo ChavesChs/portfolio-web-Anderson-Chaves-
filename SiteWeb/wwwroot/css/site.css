@@ -1,0 +1,397 @@
+html {
+  font-size: 14px;
+}
+
+/* ==========================================================================
+   Bloqueio de seleção de texto (site "somente leitura")
+   ========================================================================== */
+body {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+
+/* Campos de formulário continuam selecionáveis — senão o usuário não
+   consegue nem revisar o que ele mesmo digitou. */
+input,
+textarea {
+    -webkit-user-select: text;
+    -moz-user-select: text;
+    -ms-user-select: text;
+    user-select: text;
+}
+
+/* ==========================================================================
+   Cor de seleção customizada
+   ========================================================================== */
+::selection {
+    background-color: #dc2626;
+    color: #ffffff;
+}
+
+::-moz-selection {
+    background-color: #dc2626;
+    color: #ffffff;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+body {
+    background-image: url('/images/23355272_44_2 (1).jpg');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+/* ==========================================================================
+   Glassmorphism: cards e painéis translúcidos com fundo desfocado
+   ========================================================================== */
+:root {
+    /* MUDE AQUI A OPACIDADE: 0.5 = 50%, 0.6 = 60% (maior = mais escuro) */
+    --glass-opacity: 0.55;
+    /* MUDE AQUI O DESFOQUE: teste 5px, 10px ou 15px (maior = mais borrado) */
+    --glass-blur: 10px;
+    --glass-bg: rgba(24, 24, 28, var(--glass-opacity));
+    --glass-bg-hover: rgba(30, 30, 36, var(--glass-opacity));
+}
+
+.dev-portfolio-page .credential-card,
+.dev-portfolio-page .project-card,
+#sobre .section-text {
+    background-color: var(--glass-bg);
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    backdrop-filter: blur(var(--glass-blur));
+}
+
+    .dev-portfolio-page .project-card:hover {
+        background-color: var(--glass-bg-hover);
+    }
+
+#sobre .section-text {
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 0.75rem;
+    padding: 1.5rem 1.75rem;
+}
+:root {
+    /* MUDE AQUI A OPACIDADE: 0.75 = 75%, 0.5 = 50% (maior = mais escuro) */
+    --bar-opacity: 0.75;
+    --bar-bg: rgba(10, 10, 12, var(--bar-opacity));
+    --bar-bg-surface: rgba(24, 24, 28, var(--bar-opacity));
+    --bar-bg-surface-hover: rgba(30, 30, 36, var(--bar-opacity));
+}
+
+body .main-nav-links {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background-color: var(--bar-bg);
+    -webkit-backdrop-filter: blur(var(--glass-blur, 10px));
+    backdrop-filter: blur(var(--glass-blur, 10px));
+}
+
+body .site-footer {
+    background-color: var(--bar-bg-surface) !important;
+    -webkit-backdrop-filter: blur(var(--glass-blur, 10px));
+    backdrop-filter: blur(var(--glass-blur, 10px));
+}
+
+.dev-portfolio-page .contact-links__item {
+    background-color: var(--bar-bg-surface);
+    -webkit-backdrop-filter: blur(var(--glass-blur, 10px));
+    backdrop-filter: blur(var(--glass-blur, 10px));
+}
+
+    .dev-portfolio-page .contact-links__item:hover,
+    .dev-portfolio-page .contact-links__item:focus-visible {
+        background-color: var(--bar-bg-surface-hover);
+    }
+
+:root {
+    /*OPACIDADE DO BALÃO*/
+    --pill-opacity: 0.25;
+}
+
+body .main-nav-links a.active {
+    background-color: rgba(220, 38, 38, var(--pill-opacity));
+}
+/* Painel de texto (Sobre, Experiência, Objetivo) */
+.text-panel {
+    background-color: var(--glass-bg, rgba(24, 24, 28, 0.55));
+    -webkit-backdrop-filter: blur(var(--glass-blur, 10px));
+    backdrop-filter: blur(var(--glass-blur, 10px));
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 0.75rem;
+    padding: 1.5rem 1.75rem;
+}
+
+/* Cards de formação e habilidades: conteúdo em coluna */
+.dev-portfolio-page .credential-card {
+    align-items: flex-start;
+}
+
+.credential-card__body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-width: 0;
+}
+
+.credential-card__title {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.credential-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0;
+}
+
+.credential-card__desc {
+    margin: 0;
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: var(--text-secondary);
+}
+
+.dev-portfolio-page .credential-card--featured {
+    border-color: var(--border-hover);
+}
+
+/* ==========================================================================
+   Seções padronizadas: cabeçalho, painel, linha do tempo e tags
+   Substitui o bloco "Habilidades Técnicas — layout em linha do tempo".
+   ========================================================================== */
+
+/* ---------- Cabeçalho (fora do painel, centralizado) ---------- */
+.section-header {
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.section-eyebrow {
+    display: block;
+    margin-bottom: 0.75rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #ffb0b8;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
+}
+
+/* O drop-shadow mantém o título legível sobre a parte mais clara do wallpaper */
+.section-title {
+    margin: 0;
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    filter: drop-shadow(0 2px 12px rgba(0, 0, 0, 0.45));
+}
+
+.section-title__accent {
+    color: var(--accent-bright);
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+    .section-title__accent {
+        background-image: linear-gradient(90deg, #ff8a95, #ff4d5e);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        color: transparent;
+    }
+}
+
+/* ---------- Painel de vidro ---------- */
+.section-panel {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 2rem;
+    background-color: var(--glass-bg, rgba(24, 24, 28, 0.55));
+    -webkit-backdrop-filter: blur(var(--glass-blur, 10px));
+    backdrop-filter: blur(var(--glass-blur, 10px));
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 1rem;
+}
+
+.section-panel--text p {
+    margin: 0 0 1rem;
+    line-height: 1.75;
+    color: rgba(244, 244, 245, 0.78);
+}
+
+    .section-panel--text p:last-child {
+        margin-bottom: 0;
+    }
+
+/* Frase de apoio sem painel (Contato) */
+.section-lead {
+    max-width: 720px;
+    margin: 0 auto 1.5rem;
+    text-align: center;
+    color: rgba(244, 244, 245, 0.85);
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5);
+}
+
+/* ---------- Linha do tempo ---------- */
+.timeline {
+    position: relative;
+    padding-left: 3.5rem;
+}
+
+    .timeline::before {
+        content: "";
+        position: absolute;
+        left: 0.25rem;
+        top: 0.35rem;
+        bottom: 0.35rem;
+        width: 1px;
+        background: linear-gradient( to bottom, rgba(255, 77, 94, 0), rgba(255, 77, 94, 0.5) 6%, rgba(255, 77, 94, 0.5) 94%, rgba(255, 77, 94, 0) );
+    }
+
+.timeline-item {
+    position: relative;
+    padding-bottom: 2.5rem;
+}
+
+    .timeline-item:last-child {
+        padding-bottom: 0;
+    }
+
+    .timeline-item::before {
+        content: "";
+        position: absolute;
+        left: -2.1rem;
+        top: 0.3rem;
+        width: 0.65rem;
+        height: 0.65rem;
+        border-radius: 50%;
+        background-color: var(--accent-bright);
+        box-shadow: 0 0 0 4px rgba(255, 77, 94, 0.18), 0 0 12px rgba(255, 77, 94, 0.6);
+    }
+
+/* Bolinha vazada: item que ainda não existe */
+.timeline-item--pending::before {
+    background-color: transparent;
+    border: 2px solid var(--accent-bright);
+    box-shadow: none;
+}
+
+.timeline-item__label {
+    display: block;
+    margin-bottom: 0.35rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #ff7d8a;
+}
+
+.timeline-item__title {
+    margin: 0 0 0.6rem;
+    font-size: 1.45rem;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.timeline-item__subtitle {
+    margin: -0.3rem 0 0.6rem;
+    font-size: 0.95rem;
+    color: rgba(244, 244, 245, 0.66);
+}
+
+.timeline-item__desc {
+    max-width: 60ch;
+    margin: 0 0 1rem;
+    line-height: 1.7;
+    color: rgba(244, 244, 245, 0.78);
+}
+
+.timeline-item__action {
+    margin-top: 1rem;
+}
+
+/* ---------- Tags em pílula ---------- */
+.tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.tag-pill {
+    padding: 0.3rem 0.85rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: #ff7d8a;
+    background-color: rgba(220, 38, 38, 0.1);
+    border: 1px solid rgba(255, 77, 94, 0.4);
+    border-radius: 999px;
+}
+
+/* Destaque (Python e a graduação): tags mais cheias */
+.timeline-item--featured .tag-pill {
+    background-color: rgba(220, 38, 38, 0.28);
+    border-color: var(--accent-bright);
+}
+
+/* ---------- Celular ---------- */
+@media (max-width: 575.98px) {
+    .section-panel {
+        padding: 1.5rem 1.25rem;
+    }
+
+    .timeline {
+        padding-left: 2.5rem;
+    }
+
+        .timeline::before {
+            left: 0.1rem;
+        }
+
+    .timeline-item::before {
+        left: -1.55rem;
+    }
+
+    .timeline-item__title {
+        font-size: 1.25rem;
+    }
+}
+
+:root {
+
+    --hero-height: 94.5vh;
+}
+
+body .hero-fullscreen {
+    min-height: var(--hero-height);
+}
