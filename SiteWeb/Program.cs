@@ -1,5 +1,9 @@
 var builder = WebApplication.CreateBuilder(args);
 
+// Configuração dinâmica de porta obrigatória para o Render funcionar
+var port = Environment.GetEnvironmentVariable("PORT") ?? "8080";
+builder.WebHost.UseUrls($"http://*:{port}");
+
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 
@@ -13,7 +17,9 @@ if (!app.Environment.IsDevelopment())
     app.UseHsts();
 }
 
-app.UseHttpsRedirection();
+// Comentado para evitar loops de redirecionamento no proxy reverso do Render
+// app.UseHttpsRedirection();
+
 app.UseStaticFiles();
 
 app.UseRouting();
@@ -24,11 +30,4 @@ app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}");
 
-var port = Environment.GetEnvironmentVariable("PORT") ?? "8080";
-builder.WebHost.UseUrls($"http://*:{port}");
-
-var app = builder.Build(); // (Essa linha já existe no seu código)
-
 app.Run();
-
-
